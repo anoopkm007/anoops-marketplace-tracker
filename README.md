@@ -1,6 +1,8 @@
 # OrbitOps Marketplace Control Tower
 
-A dependency-free local MVP for managing a multi-marketplace catalog across Amazon, Flipkart, Myntra, and Meesho.
+A dependency-free local MVP for managing a multi-marketplace catalog across Amazon, Flipkart, Myntra, and Meesho. The current dataset is a DaMENSCH-inspired demonstration based on publicly visible product families and indicative public prices.
+
+> **Demo disclaimer:** This project is not affiliated with or endorsed by DaMENSCH. Sales, inventory, costs, fees, margins, competitor movements, marketplace mappings, and operational issues are fictional illustrative data—not private or official DaMENSCH business information.
 
 ## Included
 
@@ -42,8 +44,8 @@ All marketplace data is currently illustrative. Live marketplace API connectors,
 In the browser developer console:
 
 ```js
-localStorage.removeItem("orbitops_catalog");
-localStorage.removeItem("orbitops_issues");
+localStorage.removeItem("orbitops_catalog_v2");
+localStorage.removeItem("orbitops_issues_v2");
 location.reload();
 ```
 
