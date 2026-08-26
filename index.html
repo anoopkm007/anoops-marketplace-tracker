@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="OrbitOps marketplace operations control tower" />
+  <title>OrbitOps — Marketplace Control Tower</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="OrbitOps home"><span class="brand-mark">O</span><span>OrbitOps</span></a>
+    <div class="workspace-pill"><span class="avatar">AV</span><span><b>Avera Retail</b><small>India marketplace</small></span><span class="chevron">⌄</span></div>
+    <nav id="nav">
+      <button class="nav-item active" data-view="dashboard"><span>◫</span>Overview</button>
+      <button class="nav-item" data-view="catalog"><span>▦</span>Master catalog <em id="navSkuCount">1,000</em></button>
+      <button class="nav-item" data-view="channels"><span>⌘</span>Channels</button>
+      <button class="nav-item" data-view="pricing"><span>₹</span>Pricing studio</button>
+      <button class="nav-item" data-view="competitors"><span>◎</span>Competitors</button>
+      <button class="nav-item" data-view="issues"><span>△</span>Issue centre <em id="navIssueCount" class="danger-count">0</em></button>
+      <button class="nav-item" data-view="profitability"><span>↗</span>Profitability</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sync-card"><span class="pulse"></span><div><b>Systems healthy</b><small>Mock data · synced 2m ago</small></div></div>
+      <button class="nav-item"><span>⚙</span>Settings</button>
+      <div class="user-card"><span class="avatar dark">AK</span><span><b>Anoop Kumar</b><small>Administrator</small></span><span>⋯</span></div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div><p class="eyebrow" id="eyebrow">CONTROL TOWER</p><h1 id="pageTitle">Good morning, Anoop</h1><p id="pageSubtitle">Here’s what needs your attention across every channel.</p></div>
+      <div class="top-actions"><button class="icon-btn" id="searchBtn">⌕</button><button class="icon-btn notification">♢<i></i></button><button class="primary-btn" id="openBulk">＋ Bulk action</button></div>
+    </header>
+
+    <section id="dashboard" class="view active">
+      <div class="alert-banner"><div class="alert-icon">!</div><div><b><span id="attentionCount">0</span> items need your attention</b><p id="attentionText">Review pricing and listing issues before they affect sales.</p></div><button class="link-btn" data-go="issues">Review issues →</button></div>
+      <div class="metrics" id="metricCards"></div>
+      <div class="grid-2 main-grid">
+        <article class="card performance-card">
+          <div class="card-head"><div><p class="eyebrow">NET SALES</p><h2>Channel performance</h2></div><div class="segmented"><button class="active">7D</button><button>30D</button><button>90D</button></div></div>
+          <div class="chart-summary"><div><strong id="totalSales">₹0</strong><span class="positive">↑ 12.4%</span><small>vs previous period</small></div><div class="legend" id="chartLegend"></div></div>
+          <div class="bar-chart" id="salesChart"></div>
+        </article>
+        <article class="card attention-card">
+          <div class="card-head"><div><p class="eyebrow">ACTION QUEUE</p><h2>Needs attention</h2></div><button class="link-btn" data-go="issues">View all</button></div>
+          <div id="attentionList" class="attention-list"></div>
+        </article>
+      </div>
+      <div class="grid-2 lower-grid">
+        <article class="card"><div class="card-head"><div><p class="eyebrow">PRICE POSITION</p><h2>Competitor movement</h2></div><button class="link-btn" data-go="competitors">Open monitor</button></div><div id="competitorPreview"></div></article>
+        <article class="card"><div class="card-head"><div><p class="eyebrow">PROFITABILITY</p><h2>Contribution by channel</h2></div><button class="link-btn" data-go="profitability">View analysis</button></div><div id="profitPreview"></div></article>
+      </div>
+    </section>
+
+    <section id="catalog" class="view">
+      <div class="section-toolbar"><div class="search-field">⌕ <input id="catalogSearch" placeholder="Search by SKU, product or category" /></div><select id="catalogChannel"><option value="all">All channels</option><option>Amazon</option><option>Flipkart</option><option>Myntra</option><option>Meesho</option></select><button class="secondary-btn" id="exportCsv">⇩ Export CSV</button><label class="secondary-btn file-btn">⇧ Import CSV<input type="file" id="csvInput" accept=".csv" /></label></div>
+      <div class="table-card"><div class="table-meta"><span><b id="catalogCount">0</b> master SKUs</span><span id="selectedLabel">0 selected</span></div><div class="table-wrap"><table><thead><tr><th><input type="checkbox" id="selectAll"></th><th>Product</th><th>Master SKU</th><th>Channels mapped</th><th>Stock</th><th>Price range</th><th>Margin</th><th>Status</th></tr></thead><tbody id="catalogBody"></tbody></table></div><div class="pagination"><span id="paginationText"></span><div><button id="prevPage">←</button><button id="nextPage">→</button></div></div></div>
+    </section>
+
+    <section id="channels" class="view"><div class="channel-grid" id="channelGrid"></div><article class="card"><div class="card-head"><div><p class="eyebrow">CHANNEL MAPPING</p><h2>SKU coverage</h2></div><button class="secondary-btn" data-go="catalog">Manage mappings</button></div><div id="mappingTable" class="mapping-table"></div></article></section>
+
+    <section id="pricing" class="view">
+      <div class="pricing-layout"><article class="card"><div class="card-head"><div><p class="eyebrow">CROSS-CHANNEL</p><h2>Price comparison</h2></div><button class="primary-btn" id="openBulk2">＋ Create price change</button></div><div class="table-wrap"><table><thead><tr><th>SKU</th><th>Product</th><th>Amazon</th><th>Flipkart</th><th>Myntra</th><th>Meesho</th><th>Lowest margin</th></tr></thead><tbody id="pricingBody"></tbody></table></div></article><aside class="card rules-card"><p class="eyebrow">GUARDRAILS</p><h2>Pricing rules</h2><div id="rulesList"></div><button class="secondary-btn full" id="addRule">＋ Add rule</button></aside></div>
+    </section>
+
+    <section id="competitors" class="view"><div class="metrics compact" id="competitorMetrics"></div><article class="card"><div class="card-head"><div><p class="eyebrow">MARKET MONITOR</p><h2>Competitor price movements</h2></div><span class="live-chip"><i></i> Monitoring mock data</span></div><div id="competitorList" class="competitor-list"></div></article></section>
+
+    <section id="issues" class="view"><div class="issue-layout"><aside class="card issue-filters"><p class="eyebrow">FILTERS</p><h2>Issue centre</h2><button class="filter active" data-severity="all">All issues <span id="allIssues">0</span></button><button class="filter" data-severity="critical">Critical <span id="criticalIssues">0</span></button><button class="filter" data-severity="warning">Warning <span id="warningIssues">0</span></button><button class="filter" data-severity="info">Opportunity <span id="infoIssues">0</span></button></aside><article class="card"><div class="card-head"><div><p class="eyebrow">PRIORITISED QUEUE</p><h2>Listings needing action</h2></div><button class="secondary-btn" id="resolveAll">Mark visible resolved</button></div><div id="issueList" class="issue-list"></div></article></div></section>
+
+    <section id="profitability" class="view"><div class="metrics compact" id="profitMetrics"></div><div class="grid-2"><article class="card"><div class="card-head"><div><p class="eyebrow">CHANNEL P&amp;L</p><h2>Contribution breakdown</h2></div><span class="subtle">Last 30 days · estimated</span></div><div id="channelProfitTable"></div></article><article class="card"><div class="card-head"><div><p class="eyebrow">SKU PROFIT</p><h2>Best and worst performers</h2></div></div><div id="skuProfitList"></div></article></div></section>
+  </main>
+
+  <div class="modal-backdrop" id="bulkModal" aria-hidden="true"><div class="modal"><div class="modal-head"><div><p class="eyebrow">BULK WORKFLOW</p><h2>Create price change</h2></div><button class="icon-btn close-modal">×</button></div><div class="steps"><span class="active">1 Configure</span><span>2 Review impact</span><span>3 Approve</span></div><div class="form-grid"><label>Apply to<select id="bulkScope"><option value="selected">Selected catalog SKUs</option><option value="all">All catalog SKUs</option><option value="amazon">Amazon listings</option><option value="flipkart">Flipkart listings</option><option value="myntra">Myntra listings</option><option value="meesho">Meesho listings</option></select></label><label>Change type<select id="changeType"><option value="percent">Percentage</option><option value="fixed">Fixed amount</option></select></label><label>Direction<select id="changeDirection"><option value="increase">Increase</option><option value="decrease">Decrease</option></select></label><label>Value<input type="number" id="changeValue" value="3" min="0" step="0.1" /></label></div><div class="guardrail-box"><b>Margin protection is active</b><p>No price will be published below the 18% minimum margin rule.</p></div><div class="impact" id="bulkImpact"></div><div class="modal-actions"><button class="secondary-btn close-modal">Cancel</button><button class="primary-btn" id="previewChange">Preview impact</button></div></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
