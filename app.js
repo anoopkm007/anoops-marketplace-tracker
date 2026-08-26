@@ -1,37 +1,39 @@
 const CHANNELS = ["Amazon", "Flipkart", "Myntra", "Meesho"];
 const COLORS = {Amazon:"#28333d",Flipkart:"#2874f0",Myntra:"#e34f6f",Meesho:"#9d2b75"};
+// Public product-family patterns and indicative prices; costs, stock and channel data are fictional.
 const products = [
-  ["CloudWalk Runner","CW-RUN","Footwear",1299,510,46],["AirFlex Training Tee","AF-TEE","Apparel",749,238,91],["Everyday Cargo Pant","EV-CAR","Apparel",1599,620,38],["Metro Sling Bag","MT-SLG","Accessories",899,295,63],["Aura Co-ord Set","AU-CRD","Women",1899,710,25],["Stride Sports Socks","ST-SCK","Footwear",399,94,117],["Urban Polo T-shirt","UR-POL","Apparel",999,315,54],["FlexFit Leggings","FX-LEG","Women",1099,380,42],["Nomad Travel Duffle","NO-DUF","Accessories",1799,690,17],["Classic Denim Jacket","CL-DEN","Apparel",2299,910,31],["Studio Yoga Mat","ST-YOG","Fitness",1199,410,29],["Core Training Shorts","CO-SHO","Apparel",799,255,68],["Luna Handbag","LU-HAN","Women",1499,530,34],["TrailGrip Sandal","TR-SAN","Footwear",1099,390,45],["Canvas Everyday Tote","CA-TOT","Accessories",649,185,72],["Motion Track Pant","MO-TRK","Apparel",1199,402,51],["Pulse Running Cap","PU-CAP","Accessories",499,128,83],["Terra Casual Sneaker","TE-SNE","Footwear",1699,685,28],["Bloom Kurta Set","BL-KUR","Women",1399,480,39],["Weekender Backpack","WE-BAC","Accessories",1299,445,23]
+  ["Unreal Cosmos Trunk · Eclipse Black","DM-UCT","Innerwear",729,245,96],["Unreal Trunk · Sapphire Purple","DM-UTR","Innerwear",579,188,122],["BREEEZE Ultra-light Solid T-Shirt · Olive Green","DM-BTS","T-Shirts",469,162,74],["Deo-Cotton Brief · Black Knight","DM-DCB","Innerwear",279,82,158],["Unreal Cosmos Brief · Eclipse Black","DM-UCB","Innerwear",669,218,86],["BREEEZE Ultra-light Boxer Shorts · Cape Black","DM-BBX","Boxers",489,154,119],["Fluid Tee · Dusty Pink","DM-FTE","T-Shirts",799,272,68],["Neo-Cotton Antibacterial Vest · So White","DM-NCV","Vests",309,91,141],["Lounge Jogger · Bold Black","DM-LJG","Joggers",1499,548,43],["Statement Popcorn Full-Sleeve Polo · Teal Blue","DM-SPP","Polos",1539,585,31],["BREEEZE Casual Lounge Shorts · Cloudy Grey","DM-BLS","Shorts",879,305,57],["Form Shapewear Sleeveless Vest 2.0 · Crisp White","DM-FSV","Shapewear",899,326,36],["Statement Textured Jogger · Stern Black","DM-STJ","Joggers",1919,742,24],["Fluid Full Sleeve T-Shirt · Hyde Black","DM-FFT","T-Shirts",829,278,63],["All Degree Full Sleeve Pique Polo · Hyde Black","DM-ADP","Polos",1459,526,29],["ReNEWd Zipper Hoodie · City Grey","DM-RZH","Hoodies",2319,915,18],["Statement Popcorn Casual Tee · Pine Green","DM-SCT","T-Shirts",1449,515,38],["Deo-Soft Trunk Bold · Complete Black","DM-DST","Innerwear",469,146,106],["Statement Oversized Solid T-Shirt · Soft Green","DM-SOS","T-Shirts",999,342,49],["Constant All-Degree Pique Polo Zipper · Vanilla White","DM-CPZ","Polos",1129,408,33]
 ];
 
 function seeded(n){const x=Math.sin(n*999)*10000;return x-Math.floor(x)}
 function makeCatalog(count=1000){return Array.from({length:count},(_,i)=>{const p=products[i%products.length], variant=Math.floor(i/products.length)+1, base=p[3]+Math.round((seeded(i)-.5)*120), cost=p[4]+Math.round((seeded(i+4)-.5)*40);const channels={};CHANNELS.forEach((c,j)=>{const mapped=seeded(i*7+j)>.06;channels[c]={mapped,sku:mapped?`${p[1]}-${String(i+1).padStart(4,"0")}-${c.slice(0,2).toUpperCase()}`:"",price:mapped?Math.max(cost+100,base+Math.round((seeded(i+j+10)-.5)*100)):null,status:mapped?(seeded(i*11+j)>.035?"Active":"Issue"):"Unmapped"}});return{id:i+1,name:p[0]+(variant>1?` · ${variant}`:""),sku:`${p[1]}-${String(i+1).padStart(4,"0")}`,category:p[2],cost,stock:Math.max(0,p[5]+Math.round((seeded(i+9)-.5)*40)),channels,selected:false}})}
-let catalog=JSON.parse(localStorage.getItem("orbitops_catalog")||"null")||makeCatalog();
-let issues=JSON.parse(localStorage.getItem("orbitops_issues")||"null")||[
- {id:1,severity:"critical",channel:"Amazon",sku:"CW-RUN-0001",title:"Listing suppressed from search",detail:"Main image does not meet marketplace requirements.",age:"18 min"},
- {id:2,severity:"critical",channel:"Flipkart",sku:"EV-CAR-0003",title:"Price update rejected",detail:"Selling price exceeds the configured MRP.",age:"42 min"},
- {id:3,severity:"warning",channel:"Myntra",sku:"AU-CRD-0005",title:"Missing size attribute",detail:"Two variants are not discoverable due to incomplete sizing.",age:"1 hr"},
- {id:4,severity:"warning",channel:"Meesho",sku:"NO-DUF-0009",title:"Inventory mismatch",detail:"Channel stock is 8 units higher than master inventory.",age:"2 hr"},
- {id:5,severity:"info",channel:"Amazon",sku:"TE-SNE-0018",title:"Competitor price dropped 8.2%",detail:"You are now ₹141 above the featured offer.",age:"3 hr"},
- {id:6,severity:"warning",channel:"Flipkart",sku:"LU-HAN-0013",title:"Listing inactive",detail:"Listing became inactive after the latest content update.",age:"5 hr"},
- {id:7,severity:"info",channel:"Myntra",sku:"BL-KUR-0019",title:"Margin improvement opportunity",detail:"Competitor stock-out allows an estimated ₹90 price increase.",age:"7 hr"}
+let catalog=JSON.parse(localStorage.getItem("orbitops_catalog_v2")||"null")||makeCatalog();
+let issues=JSON.parse(localStorage.getItem("orbitops_issues_v2")||"null")||[
+ {id:1,severity:"critical",channel:"Amazon",sku:"DM-UCT-0001",title:"Unreal Cosmos Trunk listing suppressed",detail:"Primary image was rejected against marketplace image policy.",age:"18 min"},
+ {id:2,severity:"critical",channel:"Flipkart",sku:"DM-BTS-0003",title:"BREEEZE T-Shirt price update rejected",detail:"Offer price is inconsistent with the submitted MRP.",age:"42 min"},
+ {id:3,severity:"warning",channel:"Myntra",sku:"DM-UCB-0005",title:"Missing size mapping",detail:"Two innerwear variants are not discoverable due to incomplete size mapping.",age:"1 hr"},
+ {id:4,severity:"warning",channel:"Meesho",sku:"DM-LJG-0009",title:"Lounge Jogger inventory mismatch",detail:"Channel stock is 8 units higher than master inventory.",age:"2 hr"},
+ {id:5,severity:"info",channel:"Amazon",sku:"DM-DST-0018",title:"Comparable trunk price dropped 8.2%",detail:"Current offer is ₹41 above the nearest monitored comparable product.",age:"3 hr"},
+ {id:6,severity:"warning",channel:"Flipkart",sku:"DM-FSV-0012",title:"Shapewear listing inactive",detail:"Listing became inactive following an attribute update.",age:"5 hr"},
+ {id:7,severity:"info",channel:"Myntra",sku:"DM-SOS-0019",title:"Margin improvement opportunity",detail:"Comparable stock-out supports an estimated ₹70 price increase.",age:"7 hr"}
 ];
 const competitors=[
- {sku:"CW-RUN-0001",name:"CloudWalk Runner",channel:"Amazon",ours:1299,competitor:1199,old:1299,seller:"Runway Retail",stock:"In stock"},
- {sku:"EV-CAR-0003",name:"Everyday Cargo Pant",channel:"Flipkart",ours:1599,competitor:1519,old:1599,seller:"Style Nation",stock:"In stock"},
- {sku:"AU-CRD-0005",name:"Aura Co-ord Set",channel:"Myntra",ours:1899,competitor:1749,old:1899,seller:"Moda House",stock:"Low stock"},
- {sku:"NO-DUF-0009",name:"Nomad Travel Duffle",channel:"Meesho",ours:1799,competitor:1699,old:1749,seller:"Bag Street",stock:"In stock"},
- {sku:"TE-SNE-0018",name:"Terra Casual Sneaker",channel:"Amazon",ours:1699,competitor:1558,old:1699,seller:"Shoe Box",stock:"In stock"},
- {sku:"BL-KUR-0019",name:"Bloom Kurta Set",channel:"Myntra",ours:1399,competitor:1499,old:1399,seller:"Ethnic Lab",stock:"Out of stock"}
+ {sku:"DM-UCT-0001",name:"Unreal Cosmos Trunk · Eclipse Black",channel:"Amazon",ours:729,competitor:699,old:749,seller:"Comparable offer",stock:"In stock"},
+ {sku:"DM-BTS-0003",name:"BREEEZE Ultra-light Solid T-Shirt",channel:"Flipkart",ours:469,competitor:449,old:479,seller:"Comparable offer",stock:"In stock"},
+ {sku:"DM-FTE-0007",name:"Fluid Tee · Dusty Pink",channel:"Myntra",ours:799,competitor:749,old:829,seller:"Comparable offer",stock:"Low stock"},
+ {sku:"DM-LJG-0009",name:"Lounge Jogger · Bold Black",channel:"Meesho",ours:1499,competitor:1399,old:1499,seller:"Comparable offer",stock:"In stock"},
+ {sku:"DM-DST-0018",name:"Deo-Soft Trunk Bold · Complete Black",channel:"Amazon",ours:469,competitor:428,old:469,seller:"Comparable offer",stock:"In stock"},
+ {sku:"DM-SOS-0019",name:"Statement Oversized Solid T-Shirt",channel:"Myntra",ours:999,competitor:1099,old:999,seller:"Comparable offer",stock:"Out of stock"}
 ];
-const channelSales={Amazon:842350,Flipkart:614820,Myntra:487260,Meesho:326940};
-const channelCosts={Amazon:{fees:17.8,ads:7.2,returns:5.1},Flipkart:{fees:19.1,ads:4.8,returns:6.4},Myntra:{fees:22.4,ads:3.2,returns:8.1},Meesho:{fees:13.8,ads:2.1,returns:9.4}};
+const channelSales={Amazon:1842350,Flipkart:1264820,Myntra:987260,Meesho:526940};
+// Fictional demo assumptions—not DaMENSCH financial data.
+const channelCosts={Amazon:{fees:18.2,ads:8.4,returns:5.8},Flipkart:{fees:19.6,ads:5.3,returns:7.1},Myntra:{fees:23.5,ads:4.1,returns:9.2},Meesho:{fees:14.6,ads:2.8,returns:10.3}};
 let page=1, pageSize=12, currentIssueFilter="all";
 const fmt=n=>"₹"+Math.round(n).toLocaleString("en-IN");
 const pct=n=>n.toFixed(1)+"%";
 function avgPrice(p){const vals=CHANNELS.map(c=>p.channels[c].price).filter(Boolean);return vals.reduce((a,b)=>a+b,0)/(vals.length||1)}
 function margin(p,c){const price=p.channels[c]?.price||avgPrice(p);return (price-p.cost-price*(channelCosts[c]?.fees||18)/100)/price*100}
-function save(){localStorage.setItem("orbitops_catalog",JSON.stringify(catalog));localStorage.setItem("orbitops_issues",JSON.stringify(issues))}
+function save(){localStorage.setItem("orbitops_catalog_v2",JSON.stringify(catalog));localStorage.setItem("orbitops_issues_v2",JSON.stringify(issues))}
 function toast(message){const el=document.getElementById("toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600)}
 function productCell(p){return `<div class="product-cell"><span class="product-thumb">${p.category==="Footwear"?"◒":p.category==="Accessories"?"▱":"◇"}</span><span><b>${p.name}</b><small>${p.category}</small></span></div>`}
 function renderDashboard(){
